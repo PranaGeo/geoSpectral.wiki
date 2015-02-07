@@ -1,6 +1,6 @@
 # A tutorial for the R package : Spectral
 
-This is documentation for the R package **Spectral** v0.1.
+This is the documentation for the R package **Spectral** v0.1.
 
 #Introduction to Spectral
 
@@ -36,10 +36,14 @@ The package **Spectral** is maintained and hosted in [Github](https://github.com
 
 ##Installing from within R
 You can first install the **devtools** package using the command :
-```install.packages("devtools")```
+```
+install.packages("devtools")
+```
 
 If you have unresolved dependencies to other packages, you can always try to add the parameter `dependencies=TRUE` into `install.packages()`:
-```install.packages("devtools",dependencies=T)```
+```
+install.packages("devtools",dependencies=T)
+```
 
 Once **devtools** is installed, you can install spectral using the command :
 ```
