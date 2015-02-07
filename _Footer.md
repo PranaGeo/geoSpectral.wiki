@@ -1,0 +1,1 @@
+Copyleft GPLv3 by PranaGeo, 2014.
