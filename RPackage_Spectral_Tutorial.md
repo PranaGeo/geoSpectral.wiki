@@ -4,7 +4,7 @@ This is documentation for the R package **Spectral** v0.1.
 
 #Introduction to Spectral
 
-**Spectral** is an R package providing a new data type for R that stores spectral, temporal and spatial attributes of measurement data.  Spectral data is usually obtained through radiometric measurements of the electromagnetic energy at various wavelengths. The package also offers methods for accessing and manipulating the spectral (and non-spectral) data. **Spectral** was initially created to answer needs encountered in bio-optical oceanography, remote sensing, environmental and earth sciences. However anyone using spatial/temporal/spectral data of any kind can possibly make use of tools and methods provided by the package. The following S4 classes:
+**Spectral** is an R package providing a new S4 data type for R that stores spectral, temporal and spatial attributes of measurement data.  Spectral data is usually obtained through radiometric measurements of the electromagnetic energy at various wavelengths. The package also offers methods for accessing and manipulating the spectral (and non-spectral) data. **Spectral** was initially created to answer needs encountered in bio-optical oceanography, remote sensing, environmental and earth sciences. However anyone using spatial/temporal/spectral data of any kind can possibly make use of tools and methods provided by the package. The following S4 classes:
 
 * **_Spectra_** class (stores spatial/temporal/spectral aspects of data)
 * **_SpcHeader_** class (stores metadata in an R list object)
