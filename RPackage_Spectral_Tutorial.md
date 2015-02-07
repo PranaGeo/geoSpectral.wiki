@@ -30,6 +30,7 @@ install.packages(c("rgdal","spacetime","xlsx"),dep=T)
 ```
 
 ##License
+The package is issued with a [GPLv3](http://www.gnu.org/copyleft/gpl.html) license. Please consult the license documentation if you would like to use **Spectral** in your software projects.
 
 #Obtaining and installating
 The package **Spectral** is maintained and hosted in [Github](https://github.com/PranaGeo/Spectral). There are two ways of getting and setting it up under your R installation :
@@ -360,7 +361,7 @@ myS$CAST #Returns Ancillary data
 ```
 
 ```r
-myS$anap_400 #Returns numeric vector
+myS$anap_400 #Returns spectra as numeric vector
 ```
 
 ```
@@ -371,7 +372,7 @@ myS$anap_400 #Returns numeric vector
 ```
 
 ```r
-head(myS[["anap_400"]]) #Returns numeric vector
+head(myS[["anap_400"]]) #Returns spectra as numeric vector
 ```
 
 ```
@@ -515,7 +516,8 @@ The display of selected and invalid rows is currently not implemented in plottin
 
 #Data conversion
 ##Converting to/from different R data types
-A data.frame can be directly converted to a *Spectra* object using the as() function if the **ShortName**, **LongName**, **Wavelengths** and **Units** are present as *data.frame attributes*. For this, the columns  of the data.frame need to be rearranged so that numeric columns bearing spectral data come first :
+###Converting from data.frame
+A data.frame can be directly converted to a *Spectra* object using the as() function if the **ShortName**, **LongName** (optional), **Wavelengths** and **Units** are present as *data.frame attributes* and if there is a column called **TIME** containing a time-based (see `xts::is.timeBased()` data. The columns  of the data.frame need to be rearranged before the conversion so that numeric columns bearing spectral data come first :
 
 
 ```r
@@ -535,6 +537,7 @@ class(myS<-as(abs,"Spectra"))
 
 The attribute “LongName" is optional. If not provided, the constructor function *Spectra* will assume `LongName="spvar longname"` while the conversion function takes **ShortName** as **LongName**.
 
+###Converting to data frame
 Converting the Spectra object back to data.frame
 
 ```r
@@ -545,6 +548,7 @@ class(as(myS,"data.frame"))
 ## [1] "data.frame"
 ```
 
+###Converting to STIDF
 Converting the Spectra object to *STIDF* class of package *spacetime*. Note that both the ancillary and spectral data is preserved but all spectral attributes (units, wavelengths, short name, long name etc.) are lost after such a conversion.
 
 
@@ -558,6 +562,10 @@ class(as(myS,"STIDF"))
 ## [1] "spacetime"
 ```
 
+###Converting from STIDF
+See the example using the constructor function `Spectral::Spectra()` given in section [ *Importing data*](#importing-data).
+
+###Creating a SpcList
 Creating a SpcList object from a list of Spectra objects. The two following lines produces the same result
 
 ```r
@@ -582,7 +590,7 @@ myS$STATION
 BL = spc.makeSpcList(myS,"STATION")
 ```
 
-The function spc.data2header() can be used to populate the header of each element of BL with the value of the column STATION. Since we are certain that all the STATION columns of all individuals elements of BL are the same, we can compress the column (taking only the first element from data column into the header.
+The function `spc.data2header()` can be used to populate the header of each element of BL with the value of the column STATION. Since we are certain that all the STATION columns of all individuals elements of BL are the same, we can compress the column (taking only the first element from data column into the header.
 
 
 ```r
@@ -595,7 +603,7 @@ spc.getheader(BL,"Station")
 ## Levels: 220 260 280 394
 ```
 
-Set the by slot of SpcList so that elements of it are distinguished from one another using the Station header value.
+Set the by slot of SpcList so that elements of it are distinguished from one another using the Station header value. This is also useful when plotting several items of a *SpcList* together. See the section on [plotting *Spectra* objects](#plotting).
 
 
 ```r
