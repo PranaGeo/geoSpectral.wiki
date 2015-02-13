@@ -124,7 +124,7 @@ The first step is to create a *data.frame* object using the R function *read.tab
 
 
 ```r
-fnm = file.path(system.file(package = "Spectral"), "data","particulate_absorption.csv.gz")
+fnm = file.path(base::system.file(package = "Spectral"), "data","particulate_absorption.csv.gz")
 abs = read.table(fnm,sep=",",header=T)
 abs$STATION=factor(abs$STATION)
 abs[1:2,1:17] #Display only the first 2 rows and first 17 columns if the data frame
@@ -759,7 +759,7 @@ It is also possible to draw a grid of depth profiles if the dataset contains a c
 #spc.plot.grid(BL,"spc.plot.depth", nnrow=2, nncol=2)
 ```
 
-Additional arguments that can be used to format regular plotting functions of R can be also used :
+Additional arguments that can be used to format regular plotting functions of R can also be passed :
 ```
 spc.plot.grid(BL,"spc.plot.depth", nnrow=2, nncol=2,ylim=c(60,0)) 
 ```
