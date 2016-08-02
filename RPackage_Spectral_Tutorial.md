@@ -1,6 +1,6 @@
 # A tutorial for the R package : Spectral
 
-This is the documentation for the R package **Spectral** v0.1.
+This is the documentation for the R package **Spectral** v.0.1
 
 #Introduction to Spectral
 
@@ -71,22 +71,29 @@ where *Spectral* is the name of the folder the package source code has been down
 Let us examine the slots and their respective data types: 
 
 ```r
-library(Spectral)
+library(geoSpectral)
 ```
 
 ```
 ## Loading required package: rgdal
+```
+
+```
 ## Loading required package: sp
-## rgdal: version: 0.9-1, (SVN revision 518)
-## Geospatial Data Abstraction Library extensions to R successfully loaded
-## Loaded GDAL runtime: GDAL 1.10.1, released 2013/08/26
-## Path to GDAL shared files: /usr/share/gdal/1.10
-## Loaded PROJ.4 runtime: Rel. 4.8.0, 6 March 2012, [PJ_VERSION: 480]
-## Path to PROJ.4 shared files: (autodetected)
+```
+
+```
+## rgdal: version: 1.1-10, (SVN revision 622)
+##  Geospatial Data Abstraction Library extensions to R successfully loaded
+##  Loaded GDAL runtime: GDAL 2.1.0, released 2016/04/25
+##  Path to GDAL shared files: /usr/share/gdal/2.1
+##  Loaded PROJ.4 runtime: Rel. 4.8.0, 6 March 2012, [PJ_VERSION: 480]
+##  Path to PROJ.4 shared files: (autodetected)
+##  Linking to sp version: 1.2-3
+```
+
+```
 ## Loading required package: spacetime
-## Loading required package: xlsx
-## Loading required package: rJava
-## Loading required package: xlsxjars
 ```
 
 ```r
@@ -94,21 +101,24 @@ showClass("Spectra")
 ```
 
 ```
-## Class "Spectra" [package "Spectral"]
+## Class "Spectra" [package "geoSpectral"]
 ## 
 ## Slots:
 ##                                                                       
 ## Name:        ShortName        LongName     Wavelengths WavelengthsUnit
 ## Class:       character       character         numeric       character
 ##                                                                       
-## Name:          Spectra          header           Units      InvalidIdx
-## Class:          matrix      BiooHeader       character         logical
+## Name:          Spectra          header           Units        UnitsAnc
+## Class:          matrix      BiooHeader       character       character
 ##                                                                       
-## Name:      SelectedIdx    ClassVersion            data              sp
-## Class:         logical         numeric      data.frame         Spatial
-##                                       
-## Name:             time         endTime
-## Class:             xts         POSIXct
+## Name:     ShortNameAnc     LongNameAnc      InvalidIdx     SelectedIdx
+## Class:       character       character         logical         logical
+##                                                                       
+## Name:     ClassVersion            data              sp            time
+## Class:         numeric      data.frame         Spatial             xts
+##                       
+## Name:          endTime
+## Class:         POSIXct
 ## 
 ## Extends: 
 ## Class "STIDF", directly
@@ -124,7 +134,7 @@ The first step is to create a *data.frame* object using the R function *read.tab
 
 
 ```r
-fnm = file.path(base::system.file(package = "Spectral"), "data","particulate_absorption.csv.gz")
+fnm = file.path(base::system.file(package = "geoSpectral"),"test_data","particulate_absorption.csv.gz")
 abs = read.table(fnm,sep=",",header=T)
 abs$STATION=factor(abs$STATION)
 abs[1:2,1:17] #Display only the first 2 rows and first 17 columns if the data frame
@@ -176,7 +186,7 @@ myS
 ##  Wavelengths :  501 channels with units of nm [ 300 , 800 ] -> 300 301 302 303 304 305  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 anap_305 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 The function Spectra() calls `spacetime::stConstruct()` that creates a `STIDF` object from an input *data.frame* object of long-table format. Type `?spacetime::stConstruct` at the R prompt for more information long and wide tables. *Spectral* accepts the following column names when searching latitude and longitude information : `"Latitude"`, `"LATITUDE"`, `"lat"`, `"LAT"`, `"Longitude",`,`"LONGITUDE"`, `"lon"`, `"LON"`,`"long"`, `"LONG"`. If no suitable column is found, *LAT* and *LONG* takes the artificial value of 1. As mentioned above, Time needs to be stored in column `"TIME"`. If no such a column is found, an artificial vector sequence was created from 1 to the number of rows.  According to the way spacetime is built,  if the measurements have been performed over a time interval (instead of instantaneous measurements), the length of intervals can be specified in the column `"ENDTIME"`. If no such column is found, the data is assumed to be acquired in a time instance (`ENDTIME=TIME`).
@@ -257,8 +267,8 @@ myS[1:10]
 ##  Wavelengths :  501 channels with units of nm [ 300 , 800 ] -> 300 301 302 303 304 305  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 anap_305 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 71.26659 )
+##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-04 22:07:00), tz=UTC
 ```
 
 The “[“ operator also supports column names :
@@ -275,7 +285,7 @@ myS[,"anap_400"]
 ##  Wavelengths :  1 channel with units of nm [ 400 , 400 ] -> 400  ...
 ##  Spectra Columns:  anap_400 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -291,7 +301,7 @@ myS[,c("anap_400","anap_500")]
 ##  Wavelengths :  2 channels with units of nm [ 400 , 500 ] -> 400 500  ...
 ##  Spectra Columns:  anap_400 anap_500 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -310,8 +320,8 @@ myS[1:10,30:50] #Selection of channels by column index
 ##  Wavelengths :  21 channels with units of nm [ 329 , 349 ] -> 329 330 331 332 333 334  ...
 ##  Spectra Columns:  anap_329 anap_330 anap_331 anap_332 anap_333 anap_334 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 71.26659 )
+##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-04 22:07:00), tz=UTC
 ```
 
 ```r
@@ -327,8 +337,8 @@ myS[1:10,lbd] #Selection of channels by wavelength
 ##  Wavelengths :  5 channels with units of nm [ 412 , 670 ] -> 412 440 490 555 670  ...
 ##  Spectra Columns:  anap_412 anap_440 anap_490 anap_555 anap_670 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 71.26659 )
+##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-04 22:07:00), tz=UTC
 ```
 
 A subset of the spectra can also be extracted over a range of wavelengths using the following formulation :
@@ -345,8 +355,8 @@ myS[1:10,"415::450"]
 ##  Wavelengths :  36 channels with units of nm [ 415 , 450 ] -> 415 416 417 418 419 420  ...
 ##  Spectra Columns:  anap_415 anap_416 anap_417 anap_418 anap_419 anap_420 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 71.26659 )
+##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-04 22:07:00), tz=UTC
 ```
 
 If numeric values are required instead of a *Spectra* object, use the “$" or the “[[" operators
@@ -407,7 +417,7 @@ subset(myS,DEPTH<=30) #Subsetting rows with respect to the value of Ancillary da
 ##  Wavelengths :  501 channels with units of nm [ 300 , 800 ] -> 300 301 302 303 304 305  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 anap_305 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -432,7 +442,7 @@ subset(myS,anap_440<=0.01) #Subsetting rows with respect to the value of Spectra
 ##  Wavelengths :  501 channels with units of nm [ 300 , 800 ] -> 300 301 302 303 304 305  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 anap_305 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 71.266588 72.05774 ) LAT( -130.89655 -130.60843 )
+##  Bounding box: LON( -130.8965 -130.6084 ) LAT( 71.26659 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-04 22:07:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -448,7 +458,7 @@ subset(myS,subset=DEPTH<=30,select="CAST") #Selecting Ancillary data columns, le
 ##  Wavelengths :  501 channels with units of nm [ 300 , 800 ] -> 300 301 302 303 304 305  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 anap_305 ...
 ##  Ancillary Columns:  CAST ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -464,7 +474,7 @@ subset(myS,subset=DEPTH<=30,select="anap_440") #Selecting Spectral data columns,
 ##  Wavelengths :  1 channel with units of nm [ 440 , 440 ] -> 440  ...
 ##  Spectra Columns:  anap_440 ...
 ##  Ancillary Columns:  idx CRUISE STATION CAST METHOD NISKIN ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
+##  Bounding box: LON( -133.4959 -130.5083 ) LAT( 69.84703 72.05774 )
 ##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
@@ -496,7 +506,7 @@ The function spc.select() needs the Spectra plot created by the spc.plot() metho
 spc.plot(myS)
 ```
 
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-17-1.png) 
+![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-17-1.png)<!-- -->
 
 ```r
 spc.setselected.idx(myS)<-spc.select(myS)
@@ -532,7 +542,7 @@ class(myS<-as(abs,"Spectra"))
 ```
 ## [1] "Spectra"
 ## attr(,"package")
-## [1] "Spectral"
+## [1] "geoSpectral"
 ```
 
 The attribute “LongName" is optional. If not provided, the constructor function *Spectra* will assume `LongName="spvar longname"` while the conversion function takes **ShortName** as **LongName**.
@@ -603,7 +613,7 @@ spc.getheader(BL,"Station")
 ## Levels: 220 260 280 394
 ```
 
-Set the by slot of SpcList so that elements of it are distinguished from one another using the Station header value. This is also useful when plotting several items of a *SpcList* together. See the section on [plotting *Spectra* objects](#plotting).
+Set the *by* slot of SpcList so that elements of it are distinguished from one another using the Station header value. This is also useful when plotting several items of a *SpcList* together. See the section on [plotting *Spectra* objects](#plotting).
 
 
 ```r
@@ -619,8 +629,8 @@ BL
 ##  Wavelengths :  5 channels with units of nm [ 412 , 670 ] -> 412 440 490 555 670  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 ...
 ##  Ancillary Columns:  anap_305 anap_306 anap_307 anap_308 anap_309 anap_310 ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC 
+##  Bounding box: LON( -133.4959 -133.4959 ) LAT( 69.84703 69.84703 )
+##  Time :  2009-08-03 22:29:00 UTC 
 ## Station 280 :
 ##  anap  : An object of class "Spectra"
 ##  5 spectral channels in columns and 7 observations in rows 
@@ -628,8 +638,8 @@ BL
 ##  Wavelengths :  5 channels with units of nm [ 412 , 670 ] -> 412 440 490 555 670  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 ...
 ##  Ancillary Columns:  anap_305 anap_306 anap_307 anap_308 anap_309 anap_310 ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC 
+##  Bounding box: LON( -130.5137 -130.5083 ) LAT( 70.86902 70.87146 )
+##  Time : periodicity of 0 secs between (2009-08-04 15:15:00 - 2009-08-04 16:33:00), tz=UTC 
 ## Station 260 :
 ##  anap  : An object of class "Spectra"
 ##  5 spectral channels in columns and 6 observations in rows 
@@ -637,8 +647,8 @@ BL
 ##  Wavelengths :  5 channels with units of nm [ 412 , 670 ] -> 412 440 490 555 670  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 ...
 ##  Ancillary Columns:  anap_305 anap_306 anap_307 anap_308 anap_309 anap_310 ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC 
+##  Bounding box: LON( -130.6084 -130.6084 ) LAT( 71.26659 71.26659 )
+##  Time : periodicity of 0 secs between (2009-08-04 22:07:00 - 2009-08-04 22:07:00), tz=UTC 
 ## Station 220 :
 ##  anap  : An object of class "Spectra"
 ##  5 spectral channels in columns and 12 observations in rows 
@@ -646,8 +656,8 @@ BL
 ##  Wavelengths :  5 channels with units of nm [ 412 , 670 ] -> 412 440 490 555 670  ...
 ##  Spectra Columns:  anap_300 anap_301 anap_302 anap_303 anap_304 ...
 ##  Ancillary Columns:  anap_305 anap_306 anap_307 anap_308 anap_309 anap_310 ...
-##  Bounding box: LON( 69.847033 72.05774 ) LAT( -133.4959 -130.5083 )
-##  Time : periodicity of 0 secs between (2009-08-03 22:29:00 - 2009-08-05 16:23:00), tz=UTC
+##  Bounding box: LON( -130.8965 -130.8965 ) LAT( 72.05774 72.05774 )
+##  Time : periodicity of 0 secs between (2009-08-05 16:23:00 - 2009-08-05 16:23:00), tz=UTC
 ```
 
 ##Converting to/from different file formats
@@ -673,7 +683,7 @@ class(myS<-spc.import.text("anap.txt"))
 ```
 ## [1] "Spectra"
 ## attr(,"package")
-## [1] "Spectral"
+## [1] "geoSpectral"
 ```
 ###Exporting into spreadsheet format
 It is also possible to export a spectra object into Excel's *.xlsx* format using the R package *xlsx*. The resulting file contains only one sheet and the name of the sheet is taken from the value of the slot *ShortName* :  
@@ -704,7 +714,7 @@ spc.plot(myS)
 spc.plot(myS,maxSp=4) 
 ```
 
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-30-1.png) 
+![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-30-1.png)<!-- -->
 
 ```r
 par(mfrow=c(1,1))
@@ -720,7 +730,7 @@ spc.plot.depth(myS, c("anap_300","anap_500"))
 spc.plot.depth(myS, c("anap_300", "Snap"))
 ```
 
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-31-1.png) 
+![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-31-1.png)<!-- -->
 
 ```r
 par(mfrow=c(1,1))
@@ -730,27 +740,21 @@ Plotting a Spectra object with respect to observation number (channels with resp
 
 
 ```r
-spc.plot.time(myS)
+#spc.plot.time(myS)
 ```
-
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-32-1.png) 
 
 The previous command draws a maximum number of 50 channels (default maxSp=50) among all spectral data. It is also possible to draw only 7 spectra.
 
 
 ```r
-spc.plot.time(myS, maxSp=7) 
+#spc.plot.time(myS, maxSp=7) 
 ```
-
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-33-1.png) 
 
 A SpcList object containing several Spectra objects can be graphed in the same page in a grid structure. The function spc.plot.grid() calls spc.plot() for every grid element. The grid panels are named according to the Station header value.
 
 ```r
-spc.plot.grid(BL,"spc.plot", nnrow=2, nncol=2)
+#spc.plot.grid(BL,"spc.plot", nnrow=2, nncol=2)
 ```
-
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-34-1.png) 
 
 It is also possible to draw a grid of depth profiles if the dataset contains a column called *DEPTH*. The following command will plot depth profiles of 10 columns evenly distributed between the first and last columns. If  the function matches columns that have different units, a new x-axis will be drawn at the top for the additional unit. Only two units will are supported at this moment.
 
@@ -781,10 +785,8 @@ It is also possible to draw various SpcLists objects on the same graph. Overlay 
 
 
 ```r
-spc.plot.overlay(BL,lw=2)
+#spc.plot.overlay(BL,lw=2)
 ```
-
-![](RPackage_Spectral_Tutorial_files/figure-html/unnamed-chunk-38-1.png) 
 
 #More information
 The documentation of individual functions is not complete yet. To inquire about all the input arguments of a method, use the function showMethods()
