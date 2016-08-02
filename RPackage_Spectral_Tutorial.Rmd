@@ -78,7 +78,7 @@ where *Spectral* is the name of the folder the package source code has been down
 
 Let us examine the slots and their respective data types: 
 ```{r}
-library(Spectral)
+library(geoSpectral)
 showClass("Spectra")
 ```
 If you have a dataset that is non-spectral, you could use the *ST*, *STI* and *STIDF* classses provided by *spacetime* package that provides the slot **\@data**. This slot is optional in **Spectral**, but it makes it possible to work with non-spectral (ancillary) data as well.
@@ -89,7 +89,7 @@ This section describes stages of creation of a Spectra object from data located 
 The first step is to create a *data.frame* object using the R function *read.table()*. We have a comma-delimited text file with several measured parameters in columns and observations from different bottles (stations and depths). 
 
 ```{r}
-fnm = file.path(base::system.file(package = "Spectral"),"test_data","particulate_absorption.csv.gz")
+fnm = file.path(base::system.file(package = "geoSpectral"),"test_data","particulate_absorption.csv.gz")
 abs = read.table(fnm,sep=",",header=T)
 abs$STATION=factor(abs$STATION)
 abs[1:2,1:17] #Display only the first 2 rows and first 17 columns if the data frame
