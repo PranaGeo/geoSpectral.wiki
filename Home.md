@@ -1,1 +1,1 @@
-Information about how to download and use **geoSpectral**  is available at [geoSpectral homepage](http://pranageo.com/geospectral/).
+Information about how to download and use **geoSpectRal**  is available at [geoSpectRal homepage](http://pranageo.com/geospectral/).
